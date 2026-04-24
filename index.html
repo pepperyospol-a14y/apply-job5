@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYR Recruitment System - Anime Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --blue-grad: linear-gradient(135deg, #020024 0%, #090979 35%, #00d4ff 100%);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+            --accent-yellow: #ffbc00;
+            --accent-red: #ff4757;
+            --accent-blue: #007bff;
+            --accent-green: #2ecc71;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: var(--blue-grad);
+            background-attachment: fixed;
+            color: white; margin: 0; min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container { width: 95%; max-width: 1000px; padding: 20px; }
+
+        .card-box {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px; border-radius: 30px;
+            border: var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .page-view { display: none; }
+        .active-page { display: block; }
+
+        /* Main Layout */
+        .main-wrapper { display: flex; gap: 30px; align-items: stretch; flex-wrap: wrap; }
+        
+        .logo-section {
+            flex: 1.5; text-align: center; 
+            background: rgba(255,255,255,0.05); 
+            padding: 30px; border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* ปุ่มและเมนู */
+        .right-menu { flex: 1; display: flex; flex-direction: column; gap: 15px; justify-content: center; min-width: 280px; }
+
+        .menu-btn {
+            padding: 18px 25px; border-radius: 15px; cursor: pointer; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.2); font-size: 1.1rem; 
+            text-align: left; text-decoration: none; display: block;
+            position: relative; overflow: hidden;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.05) translateX(10px);
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .btn-red { background: var(--accent-red); color: white; }
+        .btn-yellow { background: var(--accent-yellow); color: black; }
+        .btn-blue { background: var(--accent-blue); color: white; }
+        .btn-apply { 
+            background: linear-gradient(45deg, #2ecc71, #27ae60); 
+            color: white; font-weight: 700; text-align: center; border: none;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        /* ตกแต่งข้อมูลรายบรรทัด */
+        .info-row {
+            background: rgba(255,255,255,0.08); padding: 18px; margin-bottom: 12px;
+            border-radius: 15px; border-left: 5px solid white;
+            transition: 0.3s;
+        }
+        .info-row:hover { background: rgba(255,255,255,0.15); transform: scale(1.01); }
+
+        .btn-back {
+            background: rgba(255,255,255,0.1); border: 1px solid white; color: white;
+            padding: 10px 25px; border-radius: 50px; cursor: pointer; margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .btn-back:hover { background: white; color: black; }
+
+        input, select, textarea {
+            width: 100%; padding: 14px; background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; 
+            color: white; margin-top: 8px; box-sizing: border-box;
+            outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: #00d4ff; box-shadow: 0 0 10px rgba(0, 212, 255, 0.3); }
+
+        /* Animation Delay สำหรับปุ่มเมนูหน้าแรก */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="page-main" class="page-view active-page animate__animated animate__fadeIn">
+        <div class="main-wrapper">
+            <div class="card-box logo-section animate__animated animate__zoomIn">
+                <img src="hyr-logo.png" alt="Logo" style="width:180px; border-radius:20px; margin-bottom:20px;" class="animate__animated animate__pulse animate__infinite animate__slow">
+                <h1 style="margin:0; font-weight: 700; letter-spacing: 2px;">HAT YAI RAILWAYS</h1>
+                <p style="color: #bdc3c7;">The Future of Southern Tracks</p>
+                <div style="margin-top:25px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px dashed #ffbc00; color:#ffbc00;">
+                    ⏳ ปิดรับสมัคร: 14 พฤษภาคม 2026 (07:30 น.)
+                </div>
+            </div>
+            <div class="right-menu">
+                <div class="menu-btn btn-red animate__animated animate__fadeInRight delay-1" onclick="changePage('page-method', 'zoomIn')">📝 วิธีการสมัคร</div>
+                <div class="menu-btn btn-yellow animate__animated animate__fadeInRight delay-2" onclick="changePage('page-rules', 'flipInX')">📜 กฎในการสมัคร</div>
+                <div class="menu-btn btn-blue animate__animated animate__fadeInRight delay-3" onclick="changePage('page-roles', 'slideInUp')">🚉 ข้อมูลแต่ละตำแหน่ง</div>
+                <div class="menu-btn btn-apply animate__animated animate__pulse animate__infinite delay-4" onclick="changePage('page-form', 'bounceIn')">🚀 เริ่มการสมัคร</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-method" class="page-view card-box animate__animated">
+        <button class="btn-back" onclick="changePage('page-main', 'fadeIn')">← กลับหน้าหลัก</button>
+        <h2 style="color:var(--accent-red); font-weight: 700; border-bottom: 2px solid var(--accent-red); display:inline-block; margin-bottom:20px;">📝 วิธีการสมัคร</h2>
+        <div class="info-row" style="border-left-color:var(--accent-red)">1. ใส่ชื่อ-นามสกุล และข้อมูลดิสคอร์ดให้ถูกต้อง</div>
+        <div class="info-row" style="border-left-color:var(--accent-red)">2. เลือกตำแหน่งที่ท่านสนใจ</div>
+        <div class="info-row" style="border-left-color:var(--accent-red)">3. เขียนเหตุผลที่มีสาระ</div>
+        <div class="info-row" style="border-left-color:var(--accent-red)">4. เมื่อส่งฟอร์มแล้วต้องแคปหน้าจอ</div>
+        <div class="info-row" style="border-left-color:var(--accent-red)">5. ส่งรูปไปที่ DM ผู้สร้างแบบฟอร์ม</div>
+    </div>
+
+    <div id="page-rules" class="page-view card-box animate__animated">
+        <button class="btn-back" onclick="changePage('page-main', 'fadeIn')">← กลับหน้าหลัก</button>
+        <h2 style="color:var(--accent-yellow); font-weight: 700; border-bottom: 2px solid var(--accent-yellow); display:inline-block; margin-bottom:20px;">📜 กฎระเบียบ</h2>
+        <div class="info-row" style="border-left-color:var(--accent-yellow)">1.ห้ามสมัครซ้ำ</div>
+        <div class="info-row" style="border-left-color:var(--accent-yellow)">2.ห้ามใช้ชื่อแฝง ชื่อกวน หรือข้อมูลเท็จ</div>
+        <div class="info-row" style="border-left-color:var(--accent-yellow)">3.เหตุผลต้องมีสาระ ห้ามตอบเพียง "อยากเป็น" หรือ "ชอบ"</div>
+        <div class="info-row" style="border-left-color:var(--accent-yellow)">4.ต้องมีรูปแคปหน้าจอมายืนยัน มิเช่นนั้นจะไม่พิจารณา</div>
+    </div>
+
+    <div id="page-roles" class="page-view card-box animate__animated" style="max-height: 80vh; overflow-y: auto;">
+        <button class="btn-back" onclick="changePage('page-main', 'fadeIn')">← กลับหน้าหลัก</button>
+        <h2 style="color:var(--accent-blue); font-weight: 700;">🚉 รายละเอียดตำแหน่ง</h2>
+        <div class="info-row" style="border-left-color:var(--accent-blue)"><strong>พนักงานขับรถไฟ:</strong> รับผิดชอบการเดินขบวนรถให้ตรงเวลาและปลอดภัย</div>
+        <div class="info-row" style="border-left-color:var(--accent-blue)"><strong>นายสถานี:</strong> ดูแลในเขตสถานี ดูแลความเรียบร้อยทั้งหมด</div>
+        <div class="info-row" style="border-left-color:var(--accent-blue)"><strong>พนักงานขายตั๋ว:</strong> จำหน่ายตั๋วและให้ข้อมูลการเดินทาง</div>
+        <div class="info-row" style="border-left-color:var(--accent-blue)"><strong>พนักงานคุมประแจ:</strong> ควบคุมรางให้รถเข้า-ออกทางหลีกได้ถูกต้อง</div>
+        <div class="info-row" style="border-left-color:var(--accent-blue)"><strong>พนักงานไม้กั้น:</strong> ดูแลความปลอดภัยจุดตัดถนนกับทางรถไฟ</div>
+        <div class="info-row" style="border-left-color:var(--accent-blue)"><strong>พนักงานรักษารถ/ห้ามล้อ:</strong> ดูแลความปลอดภัยบนขบวนและระบบเบรกฉุกเฉิน</div>
+    </div>
+
+    <div id="page-form" class="page-view card-box animate__animated">
+        <h2 style="text-align:center; color:#00e5ff; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Application Form</h2>
+        <form id="appForm">
+            <div style="margin-bottom:15px;"><label>👤 ชื่อ-นามสกุล (TH/EN)</label><input type="text" id="in-name" placeholder="ระบุชื่อจริงของคุณ" required></div>
+            <div style="margin-bottom:15px;"><label>🎮 ชื่อดิสคอร์ด</label><input type="text" id="in-discord" placeholder="เช่น user_name#0000" required></div>
+            <div style="margin-bottom:15px;">
+                <label>🚉 ตำแหน่งที่ต้องการสมัคร</label>
+                <select id="in-pos" required>
+                    <option value="">-- เลือกตำแหน่งที่ต้องการ --</option>
+                    <option>พนักงานขับรถไฟ</option><option>นายสถานี</option><option>พนักงานขายตั๋ว</option>
+                    <option>พนักงานคุมประแจ</option><option>พนักงานไม้กั้น</option><option>พนักงานรักษารถ</option><option>พนักงานห้ามล้อ</option>
+                </select>
+            </div>
+            <div style="margin-bottom:20px;"><label>📝 เหตุผลในการสมัคร</label><textarea id="in-reason" rows="4" placeholder="อธิบายประสบการณ์หรือความตั้งใจของคุณ..." required></textarea></div>
+            <button type="submit" id="submit-btn" class="menu-btn btn-apply" style="width:100%; font-size:1.3rem;">ส่งใบสมัคร</button>
+            <button type="button" onclick="changePage('page-main', 'fadeIn')" style="background:none; border:none; color:#aaa; width:100%; margin-top:15px; cursor:pointer;">ยกเลิกและกลับหน้าหลัก</button>
+        </form>
+    </div>
+
+    <div id="page-result" class="page-view card-box animate__animated">
+        <div style="text-align:center;">
+            <div style="font-size: 5rem; color: var(--accent-green);">✓</div>
+            <h2 style="color:var(--accent-green); font-weight: 700; margin-top:0;">ส่งใบสมัครเรียบร้อย!</h2>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); padding:25px; border-radius:20px; border:2px dashed rgba(255,255,255,0.2); margin: 20px 0;">
+            <p><strong>ชื่อผู้สมัคร:</strong> <span id="res-name" style="color: #00d4ff;"></span></p>
+            <p><strong>ดิสคอร์ด:</strong> <span id="res-discord" style="color: #00d4ff;"></span></p>
+            <p><strong>ตำแหน่ง:</strong> <span id="res-pos" style="color: var(--accent-yellow);"></span></p>
+            <p><strong>เหตุผล:</strong></p>
+            <div id="res-reason" style="background:rgba(0,0,0,0.3); padding:15px; border-radius:12px; font-size:0.95rem; color:#eee; white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.1);"></div>
+            <p style="font-size:0.8rem; color:#888; margin-top:15px; text-align:right;">ยื่นเมื่อ: <span id="res-time"></span></p>
+        </div>
+        <p style="text-align:center; color:var(--accent-red); font-weight: 600; animation: pulse 2s infinite;">⚠️ กรุณาแคปภาพนี้เพื่อใช้เป็นหลักฐานการสมัครแล้วส่งมาใน DM ผู้สร้างแบบฟอร์ม</p>
+        <button class="menu-btn btn-blue" style="width:100%; text-align:center;" onclick="location.reload()">กลับสู่หน้าหลัก</button>
+    </div>
+
+</div>
+
+<script>
+    const closeDate = new Date("May 14, 2026 07:30:00").getTime();
+    
+    function checkDeadline() {
+        if (new Date().getTime() > closeDate) {
+            const btn = document.querySelector('.btn-apply');
+            if(btn) { 
+                btn.disabled = true; 
+                btn.innerText = "🚨 ปิดรับสมัครแล้ว"; 
+                btn.style.background = "#333";
+                btn.classList.remove('animate__infinite');
+            }
+        }
+    }
+    setInterval(checkDeadline, 1000);
+
+    function changePage(pageId, animationName) {
+        const allPages = document.querySelectorAll('.page-view');
+        
+        allPages.forEach(p => {
+            p.classList.remove('active-page');
+            p.style.display = 'none';
+            // ลบคลาสแอนิเมชั่นเก่าออกให้หมด
+            p.className = 'page-view card-box animate__animated'; 
+        });
+
+        const nextPage = document.getElementById(pageId);
+        if(pageId === 'page-main') nextPage.className = 'page-view active-page animate__animated';
+        else nextPage.classList.add('active-page');
+        
+        // ใส่แอนิเมชั่นที่ส่งมา
+        nextPage.classList.add('animate__' + animationName);
+        nextPage.style.display = 'block';
+    }
+
+    document.getElementById('appForm').onsubmit = function(e) {
+        e.preventDefault();
+        document.getElementById('res-name').innerText = document.getElementById('in-name').value;
+        document.getElementById('res-discord').innerText = document.getElementById('in-discord').value;
+        document.getElementById('res-pos').innerText = document.getElementById('in-pos').value;
+        document.getElementById('res-reason').innerText = document.getElementById('in-reason').value;
+        document.getElementById('res-time').innerText = new Date().toLocaleString('th-TH');
+        
+        changePage('page-result', 'jackInTheBox');
+    };
+</script>
+</body>
+</html>
